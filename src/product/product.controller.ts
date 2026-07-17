@@ -1,6 +1,6 @@
 import { identity } from 'rxjs';
 import { ProductService } from './product.service';
-import { Body, Controller, Get, HttpCode, Param, Post } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, Param, Post, Put } from "@nestjs/common";
 
 @Controller("product")
 export class ProductController {
@@ -23,6 +23,9 @@ export class ProductController {
     return this.ProductService.getOneProduct(id);
   }
 
-  @HttpCode()
-  
+  @HttpCode(200)
+  @Put("update/:id")
+  updateProduct(@Param("id") id:number, @Body() data:any){
+    return this.ProductService.updateProduct(id, data) 
+  }
 }

@@ -24,12 +24,13 @@ export class ProductService {
     if (!foundedProduct) throw new NotFoundException("Product not found");
     return foundedProduct;
   }
-  UpdateProduct(id: number, data: any) {
+  updateProduct(id: number, data: any) {
     const foundedProduct = this.products.find((item) => item.id === +id);
     if (!foundedProduct) throw new NotFoundException("Product not found");
     
     const foundedIndex = this.products.findIndex((item) => item.id === +id)
 
     this.products[foundedIndex] = data
+    return this.products[foundedIndex]
   }
 }
